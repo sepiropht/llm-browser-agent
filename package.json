@@ -1,0 +1,11 @@
+{
+  "name": "llm-browser-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Run a real, persistent browser in Docker that an LLM agent drives over CDP instead of a headless one it launches per task.",
+  "license": "MIT",
+  "dependencies": {
+    "playwright": "^1.60.0"
+  }
+}

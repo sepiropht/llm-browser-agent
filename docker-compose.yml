@@ -1,0 +1,21 @@
+version: '3'
+services:
+  browser:
+    image: lscr.io/linuxserver/brave:latest
+    container_name: browser-agent
+    security_opt:
+      - seccomp:unconfined  # syscall compatibility for Chromium sandbox
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - BRAVE_CLI=--remote-debugging-port=9222 --remote-debugging-address=0.0.0.0 --remote-allow-origins=*
+    volumes:
+      - ./config:/config                                  # persistent profile: cookies, sessions, extensions
+      - ./custom-cont-init.d:/custom-cont-init.d:ro        # exposes CDP outside the container (see below)
+    ports:
+      - 3000:3000        # noVNC — watch the agent work in a real browser tab
+      - 3001:3001        # noVNC over HTTPS
+      - 127.0.0.1:9222:9223   # CDP endpoint, host-only by default (see README before exposing it)
+    shm_size: 1gb
+    restart: unless-stopped
